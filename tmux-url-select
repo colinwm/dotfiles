@@ -63,7 +63,6 @@ sub display_highlighted_buffer {
         if ($i++ == $selection) {
             $is_first_line = 1 if ($+[0] < $buffer_first_newline_position);
             return ACTIVE_LINK_HIGHLIGHT."$1\033[0m";
-            return;
         }
         return NORMAL_LINK_HIGHLIGHT."$1\033[0m" if NORMAL_LINK_HIGHLIGHT;
         return $1;
