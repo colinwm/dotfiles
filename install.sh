@@ -1,15 +1,15 @@
 #!/bin/bash
 
 sudo chsh -s "$(which zsh)" "$(whoami)"
-mkdir -p $HOME/bin
-cp -rf $(pwd)/.zshrc $HOME/.zshrc
-cp -rf $(pwd)/.tmux.conf $HOME/.tmux.conf
-cp -rf $(pwd)/.config $HOME
-cp -rf $(pwd)/gitconfig $HOME/.gitconfig
-cp -rf $(pwd)/.oh-my-zsh $HOME
-cp $(pwd)/tmux-url-select $HOME/bin
-cp $(pwd)/files $HOME/bin/files
-cp -f $(pwd)/g2 $HOME/bin/g2
+mkdir -p "$HOME/bin"
+cp -rf "$(pwd)/.zshrc" "$HOME/.zshrc"
+cp -rf "$(pwd)/.tmux.conf" "$HOME/.tmux.conf"
+cp -rf "$(pwd)/.config" "$HOME"
+cp -rf "$(pwd)/gitconfig" "$HOME/.gitconfig"
+cp -rf "$(pwd)/.oh-my-zsh" "$HOME"
+cp "$(pwd)/tmux-url-select" "$HOME/bin"
+cp "$(pwd)/files" "$HOME/bin/files"
+cp -f "$(pwd)/g2" "$HOME/bin/g2"
 
 git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf
 ~/.fzf/install --all
@@ -37,7 +37,7 @@ sh -c 'curl -fLo "${XDG_DATA_HOME:-$HOME/.local/share}"/nvim/site/autoload/plug.
 /home/linuxbrew/.linuxbrew/bin/nvim --headless +PlugInstall +qall
 
 # Setup CoC further
-cd ~/.local/share/nvim/plugged/coc.nvim
+cd ~/.local/share/nvim/plugged/coc.nvim || exit
 npm install yarn
 ./node_modules/yarn/bin/yarn install
 
